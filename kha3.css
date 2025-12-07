@@ -1,0 +1,100 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: #c41e7c;
+            height: 120px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .grid {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .item {
+            background: linear-gradient(135deg, #d81b60 0%, #c41e7c 100%);
+            border-radius: 4px;
+            min-height: 80px;
+        }
+
+        .item.light {
+            background: linear-gradient(135deg, #f06292 0%, #ec407a 100%);
+        }
+
+        @media (min-width: 1200px) {
+            .grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .first-row {
+                grid-column: 1 / -1;
+            }
+
+            .second-row .item {
+                min-height: 100px;
+            }
+
+            .third-row .item {
+                min-height: 80px;
+            }
+
+            .fourth-row .item {
+                min-height: 80px;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .first-row {
+                grid-column: 1 / -1;
+            }
+
+            .second-row .item {
+                min-height: 120px;
+            }
+
+            .third-row .item {
+                min-height: 100px;
+            }
+
+            .fourth-row .item {
+                min-height: 100px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .first-row,
+            .second-row,
+            .third-row,
+            .fourth-row {
+                grid-column: 1;
+            }
+
+            .item {
+                min-height: 100px;
+            }
+        }

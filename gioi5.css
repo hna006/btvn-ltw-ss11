@@ -1,0 +1,288 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 10px;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .header {
+            background-color: #a64253;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .header-nav {
+            background-color: #b85a6b;
+            padding: 8px 15px;
+            color: white;
+            margin-left: auto;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .nav-sidebar {
+            background-color: #a64253;
+            color: white;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+            min-width: 100px;
+            display: none;
+        }
+
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+        }
+
+        .main {
+            background-color: #a64253;
+            color: white;
+            padding: 30px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 150px;
+        }
+
+        .aside {
+            background-color: #a64253;
+            color: white;
+            padding: 30px;
+            border-radius: 4px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .columns {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        }
+
+        .column {
+            background-color: #a64253;
+            color: white;
+            padding: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 80px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 767px) {
+            .container {
+                height: auto;
+            }
+
+            .main-wrapper {
+                flex-direction: column;
+                padding: 8px;
+            }
+
+            .nav-sidebar {
+                display: block;
+                order: 1;
+                min-height: 60px;
+            }
+
+            .content-area {
+                order: 2;
+            }
+
+            .main {
+                min-height: 120px;
+            }
+
+            .aside {
+                display: none;
+            }
+
+            .columns {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 12px;
+                gap: 8px;
+            }
+
+            .logo {
+                font-size: 14px;
+            }
+
+            .header-nav {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .main-wrapper {
+                flex-direction: column;
+            }
+
+            .nav-sidebar {
+                display: none;
+            }
+
+            .content-area {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .main {
+                min-height: 150px;
+            }
+
+            .aside {
+                display: block;
+                min-height: 120px;
+            }
+
+            .columns {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .column {
+                min-height: 70px;
+            }
+
+            .header {
+                padding: 15px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .main-wrapper {
+                flex-direction: row;
+                gap: 15px;
+            }
+
+            .nav-sidebar {
+                display: none;
+            }
+
+            .content-area {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .main {
+                flex: 2;
+                min-height: 180px;
+            }
+
+            .aside {
+                display: block;
+                min-width: 200px;
+                min-height: 180px;
+            }
+
+            .columns {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+
+            .column {
+                min-height: 80px;
+            }
+
+            .header {
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            body::before {
+                content: "📱 MOBILE (< 768px)";
+                display: block;
+                text-align: center;
+                margin-bottom: 10px;
+                font-weight: bold;
+                color: #666;
+                background: #fff9e6;
+                padding: 8px;
+                border-radius: 4px;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1199px) {
+            body::before {
+                content: "📱 TABLET (768px - 1199px)";
+                display: block;
+                text-align: center;
+                margin-bottom: 10px;
+                font-weight: bold;
+                color: #666;
+                background: #fff9e6;
+                padding: 8px;
+                border-radius: 4px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            body::before {
+                content: "💻 DESKTOP (≥ 1200px)";
+                display: block;
+                text-align: center;
+                margin-bottom: 10px;
+                font-weight: bold;
+                color: #666;
+                background: #fff9e6;
+                padding: 8px;
+                border-radius: 4px;
+            }
+        }
